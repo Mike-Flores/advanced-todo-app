@@ -305,7 +305,7 @@ const showToast = (text, type) => {
 
   $toastContainer.appendChild(toast);
 
-  const timer = type === "success" ? 6000 : 6000;
+  const timer = type === "success" ? 4000 : 7000;
 
   setTimeout(() => {
     toast.classList.add("animate-out");

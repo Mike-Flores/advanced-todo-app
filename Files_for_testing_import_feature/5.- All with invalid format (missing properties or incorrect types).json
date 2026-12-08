@@ -1,5 +1,5 @@
 [
-  { "description": "Invalid Task", "completed": false },
+  { "description": "Missing 'id' property", "completed": false },
 
   { "id": 102, "completed": true },
 

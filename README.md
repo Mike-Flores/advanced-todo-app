@@ -2,7 +2,7 @@
 
 > A feature-rich task management application demonstrating **manual testing expertise** and quality assurance practices.
 
-**🔗 Links:** [Live Demo](https://mike-flores.github.io/advanced-todo-app/) | [Test Cases](./TEST_CASES.md) | [GitHub Repo](https://github.com/Mike-Flores/advanced-todo-app)
+**🔗 Links:** [Live Demo](https://mike-flores.github.io/advanced-todo-app/) | [Test Cases](./QA_Docs/TEST_CASES.md) | [GitHub Repo](https://github.com/Mike-Flores/advanced-todo-app)
 
 ## ![Screenshot of my app](./Screenshots/Screenshot.PNG)
 
@@ -10,11 +10,12 @@
 
 This project showcases my **QA Manual Testing skills** through:
 
-- ✅ Comprehensive test case design (30+ scenarios)
-- ✅ Edge case identification and validation
-- ✅ Data integrity and error handling testing
-- ✅ User experience testing
-- ✅ Responsive design validation
+- ✅ Definition of 35 acceptance criteria based on implemented application behavior
+- ✅ Design and execution of 7 detailed manual test cases focused on the Import feature
+- ✅ Decision table analysis for Merge and Replace import logic
+- ✅ Positive, negative, and edge-case testing
+- ✅ Data integrity and error handling validation
+- ✅ Responsive design and user experience testing
 
 **Built as a solution to:** [Frontend Mentor Challenge](https://www.frontendmentor.io/challenges/todo-app-Su1_KokOW)
 
@@ -63,9 +64,9 @@ This project showcases my **QA Manual Testing skills** through:
 
 ### ♿ Accessibility
 
-**Current Implementation:**
+**Current Implementations:**
 
-- ✅ Keyboard navigation (Tab, Enter, Space)
+- ✅ Keyboard Navigation: linear navigation works with Tab, Enter and Space.
 - ✅ Focus indicators on interactive elements
 - ✅ Semantic HTML structure
 - ✅ Hover and focus states for buttons
@@ -74,25 +75,19 @@ This project showcases my **QA Manual Testing skills** through:
 
 ## 🧪 Testing Documentation
 
-### Test Coverage: 30+ Manual Test Cases
+The QA documentation for this project is available below:
 
-**Categories:**
+### ✅ Acceptance Criteria — 35 criteria
 
-1. **CRUD Operations** (9 cases) - Add, edit, delete, toggle status
-2. **Bulk Actions** (8 cases) - Complete all, clear all, clear completed
-3. **Import/Export** (11 cases) - File validation, merge/replace logic, error handling
-4. **UX & State** (7 cases) - Drag-and-drop, undo timer, theme persistence
+Defines the expected behavior of the application's core features, bulk actions, import/export functionality, and UI state.<br>[View Acceptance Criteria](./QA_Docs/ACCEPTANCE_CRITERIA.md)
 
-**Testing Highlights:**
+### ✅ Decision Table — Import Logic
 
-- ✅ Positive and negative test scenarios
-- ✅ Edge cases (empty states, invalid data, quota limits)
-- ✅ Data integrity validation
-- ✅ Error message verification
-- ✅ Error log
-- ✅ Rollback mechanism testing
+Documents the combinations of new valid, duplicate, and invalid tasks in Merge mode, as well as valid and invalid tasks in Replace mode.<br>[View Decision Table](./QA_Docs/DECISION_TABLE.md)
 
-**[📋 View Complete Test Cases](./TEST_CASES.md)**
+### ✅ Test Cases — 7 detailed cases
+
+A representative selection of manual test cases focused on the Import feature, covering positive, negative, and edge-case scenarios.<br>[View Test Cases](./QA_Docs/TEST_CASES.md)
 
 ---
 
@@ -100,27 +95,25 @@ This project showcases my **QA Manual Testing skills** through:
 
 ### Test Data Files Included
 
-This repository includes pre-configured JSON files for comprehensive import testing:
-
-**📁 Location:** [Files for testing import feature](./Files_for_testing_import_feature/)
+The folder [Files for testing import feature](./Files_for_testing_import_feature/) contains test data files used during development and testing, and the documented test cases specify which files to use.
 
 **Usage:** Open the more options menu (︽ on desktop, ︾ on mobile), and import via the Import tasks button to test error handling, validation, and user feedback.
 
 **Positive Test Cases:**
 
-- ✅ `Basis for the tests.json` (Merge/Replace mode) - Standard dataset
-- ✅ `All valid and new.json` (Merge/Replace mode) - Clean import scenario
+- ✅ `1.- Basis for the tests.json` (Merge/Replace mode) - Standard dataset
+- ✅ `2.- All valid and new.json` (Merge/Replace mode) - Clean import scenario
 
 **Edge Cases:**
 
-- ⚠️ `All valid but duplicated.json` (Merge mode) - Tests duplicate detection
-- ⚠️ `Mixture of new and duplicate entries.json` (Merge mode) - Tests partial import logic
-- ⚠️ `Empty array.json` (Merge/Replace mode) - Tests empty file handling
+- ⚠️ `3.- All valid but duplicated.json` (Merge mode) - Tests duplicate detection
+- ⚠️ `4.- Mixture of new and duplicate entries.json` (Merge mode) - Tests partial import logic
+- ⚠️ `Empty file.json` (Merge/Replace mode) - Tests empty file handling
 
 **Negative Test Cases:**
 
-- ❌ `All with invalid format.json` (Merge/Replace mode) - Missing properties, incorrect types
-- ❌ `A mixture of everything.json` (Merge mode) - Valid + duplicate + invalid entries
+- ❌ `5.- All with invalid format (missing properties or incorrect types).json` (Merge/Replace mode)
+- ❌ `6.- A mixture of everything (new, duplicate, and invalid).json` (Merge mode)
 - ❌ `Not valid json.json` (Merge/Replace mode) - Malformed JSON structure
 - ❌ `Not json file.txt` (Merge/Replace mode) - Wrong file type. **Note:** File picker shows only .json files by default
 
@@ -137,10 +130,12 @@ This repository includes pre-configured JSON files for comprehensive import test
 
 ### Key Findings & Resolutions
 
-- Implemented rollback mechanism for critical operations (TC-14)
-- Added duplicate detection in import flow (TC-23)
-- Disabled drag-and-drop on filtered views to prevent data inconsistency (TC-29)
-- Added 5-second undo timer for better UX (TC-32)
+- Implemented a rollback mechanism for critical operations when storage clearing fails.
+- Added duplicate detection to the Merge import flow.
+- Disabled drag-and-drop on filtered views to prevent data inconsistency.
+- Added a 5-second undo timer before hiding tasks that are unmarked as completed while the 'Completed' filter is active.
+
+These behaviors are documented in the Acceptance Criteria.
 
 ## 🛠️ Tech Stack
 
@@ -153,7 +148,7 @@ This repository includes pre-configured JSON files for comprehensive import test
 
 ## 👀 Known Limitations:
 
-- Focus management in Statistics modal needs improvement
+- Focus management: focus returns to the top of the page when opening the Statistics modal.
 - Screen reader announcements not fully tested
 - localStorage dependency: App requires localStorage to be enabled.
   If disabled, tasks, theme and current filter cannot be saved.
